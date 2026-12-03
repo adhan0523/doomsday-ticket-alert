@@ -3,6 +3,9 @@ name: Test Telegram Alert
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -13,6 +16,7 @@ jobs:
           CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           curl --fail --silent --show-error \
+            --output /dev/null \
             -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${CHAT_ID}" \
-            --data-urlencode "text=🚨 SUCCESS! Your Avengers Doomsday alert bot is connected!"
+            --data-urlencode "text=Ticket alert system ready!"
